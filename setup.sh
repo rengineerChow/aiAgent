@@ -50,18 +50,18 @@ if [[ ! -f "$ENV_FILE" ]]; then
 fi
 
 # 校验必填项
-source <(grep -v '^#' "$ENV_FILE" | grep '=')
+set -a; source "$ENV_FILE"; set +a
 [[ -n "${SENSORS_API_KEY:-}" ]] || die "SENSORS_API_KEY 未填写，请编辑 $ENV_FILE"
 [[ -n "${GEMINI_API_KEY:-}"  ]] || die "GEMINI_API_KEY 未填写，请编辑 $ENV_FILE"
 success ".env 配置完整"
 
 # 自动填充 INTERNAL_IP（如果还是默认值）
 CURRENT_IP=$(ipconfig getifaddr en0 2>/dev/null || ipconfig getifaddr en1 2>/dev/null || echo "127.0.0.1")
-if grep -q "INTERNAL_IP=192.168.1.100" "$ENV_FILE" 2>/dev/null; then
+if grep -q "INTERNAL_IP=192.168.1.100" "$ENV_FILE" 2>/dev/null || grep -q "INTERNAL_IP=$" "$ENV_FILE" 2>/dev/null; then
     sed -i '' "s|INTERNAL_IP=.*|INTERNAL_IP=${CURRENT_IP}|" "$ENV_FILE"
     warn "INTERNAL_IP 已自动设为 ${CURRENT_IP}，如不正确请手动修改 .env"
 fi
-source <(grep -v '^#' "$ENV_FILE" | grep '=')
+set -a; source "$ENV_FILE"; set +a
 
 # ── 3. 创建目录 ───────────────────────────────────────────────
 info "创建项目目录"
