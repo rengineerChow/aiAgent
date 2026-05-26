@@ -7,3 +7,6 @@ reports/
 logs/
 *.log
 *.err
+mcp/sensors/.env
+.env
+mcp/sensors/node_modules/
