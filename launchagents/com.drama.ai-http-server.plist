@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.drama.ai-http-server</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/zhoupanjie/project/aiAgent/.venv/bin/python3</string>
+        <string>/Users/zhoupanjie/project/aiAgent/http_server.py</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/zhoupanjie/project/aiAgent</string>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>KeepAlive</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string>/Users/zhoupanjie/project/aiAgent/logs/http.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/zhoupanjie/project/aiAgent/logs/http.err</string>
+</dict>
+</plist>
